@@ -1,0 +1,27 @@
+// Ampel: verzweigende Handler und ein wiederholtes Ereignis
+Signal licht = "rot"
+Signal takte = 0
+
+bei weiter {
+  takte = takte + 1
+  wenn licht == "rot" {
+    licht = "grün"
+  } sonst wenn licht == "grün" {
+    licht = "gelb"
+  } sonst {
+    licht = "rot"
+  }
+}
+
+bei panik {
+  licht = "rot"
+  takte = 0
+  sage "PANIK-RÜCKSETZUNG"
+}
+
+beobachte licht {
+  sage "licht -> " + licht
+}
+
+abschicken weiter
+abschicken weiter

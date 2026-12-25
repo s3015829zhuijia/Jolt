@@ -1,0 +1,17 @@
+// Startkette: start -> bereit über die sende-Warteschlange
+Signal phase = "kalt"
+
+bei start {
+  sage "Zündung"
+  phase = "startet"
+  sende bereit
+}
+
+bei bereit {
+  phase = "online"
+  sage "Systeme online"
+}
+
+beobachte phase {
+  sage "phase -> " + phase
+}

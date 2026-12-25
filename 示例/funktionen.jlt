@@ -1,0 +1,35 @@
+// Funktionen, Rekursion, solange-Schleifen und Datei lesen
+Signal treffer = 0
+
+funktion fakultät(n) {
+  wenn n <= 1 {
+    gib 1
+  }
+  gib n * fakultät(n - 1)
+}
+
+funktion summe_bis(bis) {
+  sei summe = 0
+  sei i = 0
+  solange i <= bis {
+    summe = summe + i
+    i = i + 1
+  }
+  gib summe
+}
+
+funktion zähle_zeilen(pfad) {
+  sei liste = zeilen(lies(pfad))
+  sei i = 0
+  solange i < länge(liste) {
+    treffer = treffer + 1
+    i = i + 1
+  }
+  gib treffer
+}
+
+sage "5! = " + zeichenkette(fakultät(5))
+sage "Summe 0..10 = " + zeichenkette(summe_bis(10))
+sage "Datei 示例/daten/zahlen.txt:"
+sage lies("示例/daten/zahlen.txt")
+sage "Zeilen: " + zeichenkette(zähle_zeilen("示例/daten/zahlen.txt"))

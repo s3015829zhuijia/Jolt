@@ -1,0 +1,31 @@
+// Zähler: Signale, Ereignisse und ein Beobachter
+Signal zähler = 0
+Signal beschriftung = "leer"
+
+bei start {
+  sage "App gestartet"
+  sende initialisierung
+}
+
+bei initialisierung {
+  sage "Start-Ereignis"
+}
+
+bei erhöhen {
+  zähler = zähler + 1
+  beschriftung = "Zähler: " + zeichenkette(zähler)
+  sage beschriftung
+}
+
+bei zurücksetzen {
+  zähler = 0
+  beschriftung = "zurückgesetzt"
+  sage beschriftung
+}
+
+beobachte zähler {
+  sage "beobachtet -> " + zeichenkette(zähler)
+}
+
+abschicken erhöhen
+abschicken erhöhen
